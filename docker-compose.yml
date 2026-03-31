@@ -1,0 +1,19 @@
+services:
+  web:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: nginx-web
+    ports:
+      - "8080:80"
+    depends_on:
+      - cache
+
+  cache:
+    image: redis:alpine
+    container_name: redis-cache
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:
